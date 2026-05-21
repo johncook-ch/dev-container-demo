@@ -14,12 +14,12 @@ This chart packages the Spring Boot deployment currently defined in `k8s/traefik
 ## Install
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service -n default
+helm upgrade --install demo-service ./helm/demo-service -n default
 ```
 
 ## Makefile shortcuts
 
-From the repo root (`/Users/jcook/scratch/dev-container-demo`):
+From the repo root:
 
 ```bash
 make deploy-local
@@ -73,17 +73,17 @@ make smoke-all
 Use local preset:
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
-  -f /Users/jcook/scratch/dev-container-demo/helm/demo-service/values-local.yaml
+  -f ./helm/demo-service/values-local.yaml
 ```
 
 Use prod preset:
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
-  -f /Users/jcook/scratch/dev-container-demo/helm/demo-service/values-prod.yaml
+  -f ./helm/demo-service/values-prod.yaml
 ```
 
 ## Uninstall
@@ -95,7 +95,7 @@ helm uninstall demo-service -n default
 ## Override key values
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
   --set image.repository=dev-container-demo \
   --set image.tag=latest \
@@ -107,7 +107,7 @@ helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm
 ## Enable ingress TLS (optional)
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
   --set ingress.tls.enabled=true \
   --set ingress.tls.secretName=demo-service-tls
@@ -134,7 +134,7 @@ ingress:
 Then install/upgrade with it:
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
   -f values-multi-host.yaml
 ```
@@ -144,7 +144,7 @@ If `ingress.hosts` is empty, the chart falls back to `ingress.host`, `ingress.pa
 ## Add extra container environment variables (optional)
 
 ```bash
-helm upgrade --install demo-service /Users/jcook/scratch/dev-container-demo/helm/demo-service \
+helm upgrade --install demo-service ./helm/demo-service \
   -n default \
   --set extraEnv[0].name=SPRING_PROFILES_ACTIVE \
   --set extraEnv[0].value=prod
