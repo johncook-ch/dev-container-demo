@@ -31,6 +31,13 @@ Also add this host entry locally:
 - `helm`
 - `docker`
 
+Add local host mappings in `/etc/hosts`:
+
+```text
+127.0.0.1 whoami.local
+127.0.0.1 demo-service.local
+```
+
 ## 1) Traefik cluster initialization
 
 Install Traefik ingress controller and ingress class:
@@ -82,6 +89,37 @@ make deploy-prod
 ```
 
 This uses `helm/demo-service/values-prod.yaml`.
+
+## 4) Install demo-service with raw Kubernetes YAML
+
+If you prefer not to use Helm, you can deploy the same workload directly from `k8s/traefik/06-demo-service.yaml`.
+
+From repo root:
+
+```bash
+make build-image
+kubectl apply -f k8s/traefik/06-demo-service.yaml
+kubectl rollout status deployment/demo-service -n default --timeout=180s
+```
+
+Verify resources:
+
+```bash
+kubectl get deploy,svc,ingress -n default | grep demo-service | cat
+```
+
+Test through ingress:
+
+```bash
+curl --noproxy '*' -H 'Host: demo-service.local' http://localhost/demo-application/hello
+curl --noproxy '*' -H 'Host: demo-service.local' http://localhost/demo-application/actuator/health/readiness
+```
+
+Remove raw-manifest deployment:
+
+```bash
+kubectl delete -f k8s/traefik/06-demo-service.yaml --ignore-not-found
+```
 
 ## Makefile reference
 
