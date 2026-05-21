@@ -45,10 +45,14 @@ Add this hosts entry:
 127.0.0.1 whoami.local
 ```
 
-Then test:
-
+Then test from the command line:
 ```bash
-curl http://whoami.local/
+curl --noproxy '*' -I http://whoami.local/
+```
+
+Or from a browser
+```bash
+open http://whoami.local/
 ```
 
 Open dashboard (if reachable from your local cluster networking):
