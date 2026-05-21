@@ -1,0 +1,19 @@
+image:
+  repository: dev-container-demo
+  tag: latest
+  pullPolicy: IfNotPresent
+
+app:
+  contextPath: /demo-application
+
+ingress:
+  enabled: true
+  className: traefik
+  host: demo-service.local
+  path: /demo-application
+  pathType: Prefix
+  tls:
+    enabled: false
+
+resources: {}
+

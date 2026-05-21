@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  repository: dev-container-demo
+  tag: stable
+  pullPolicy: IfNotPresent
+
+app:
+  contextPath: /demo-application
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: demo-service.example.com
+      paths:
+        - path: /demo-application
+          pathType: Prefix
+  tls:
+    enabled: true
+    secretName: demo-service-tls
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+

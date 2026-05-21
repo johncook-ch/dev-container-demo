@@ -1,0 +1,66 @@
+replicaCount: 1
+
+image:
+  repository: dev-container-demo
+  tag: latest
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+app:
+  contextPath: /demo-application
+
+# Additional env vars for the Spring Boot container.
+# Example:
+# extraEnv:
+#   - name: JAVA_TOOL_OPTIONS
+#     value: "-XX:MaxRAMPercentage=75"
+extraEnv: []
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+container:
+  port: 8080
+
+probes:
+  startup:
+    periodSeconds: 5
+    failureThreshold: 24
+  liveness:
+    periodSeconds: 10
+    failureThreshold: 3
+  readiness:
+    periodSeconds: 10
+    failureThreshold: 3
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  # Backward-compatible single-host settings (used when ingress.hosts is empty).
+  host: demo-service.local
+  path: /demo-application
+  pathType: Prefix
+  # Preferred multi-host format.
+  # hosts:
+  #   - host: demo-service.local
+  #     paths:
+  #       - path: /demo-application
+  #         pathType: Prefix
+  hosts: []
+  tls:
+    enabled: false
+    secretName: ""
+
+resources: {}
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+

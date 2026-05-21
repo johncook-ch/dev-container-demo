@@ -1,0 +1,22 @@
+{{- if .Values.ingress.hosts }}
+1. Add hosts entries if needed (example):
+{{- range .Values.ingress.hosts }}
+   127.0.0.1 {{ .host }}
+{{- end }}
+
+2. Test one host/path (example):
+   curl -H "Host: {{ (index .Values.ingress.hosts 0).host }}" http://localhost{{ (index (index .Values.ingress.hosts 0).paths 0).path }}/hello
+
+3. Test readiness (example):
+   curl -H "Host: {{ (index .Values.ingress.hosts 0).host }}" http://localhost{{ (index (index .Values.ingress.hosts 0).paths 0).path }}/actuator/health/readiness
+{{- else }}
+1. Add a hosts entry if needed:
+   127.0.0.1 {{ .Values.ingress.host }}
+
+2. Test the application endpoint:
+   curl -H "Host: {{ .Values.ingress.host }}" http://localhost{{ .Values.ingress.path }}/hello
+
+3. Test readiness:
+   curl -H "Host: {{ .Values.ingress.host }}" http://localhost{{ .Values.ingress.path }}/actuator/health/readiness
+{{- end }}
+
