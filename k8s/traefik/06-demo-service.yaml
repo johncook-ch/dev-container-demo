@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-service
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-service
+  template:
+    metadata:
+      labels:
+        app: demo-service
+    spec:
+      containers:
+        - name: demo-service
+          image: dev-container-demo:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVER_SERVLET_CONTEXT_PATH
+              value: /demo-application
+          ports:
+            - containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /demo-application/actuator/health
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /demo-application/actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /demo-application/actuator/health/readiness
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-service
+  namespace: default
+spec:
+  selector:
+    app: demo-service
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-service
+  namespace: default
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: demo-service.local
+      http:
+        paths:
+          - path: /demo-application
+            pathType: Prefix
+            backend:
+              service:
+                name: demo-service
+                port:
+                  number: 80
